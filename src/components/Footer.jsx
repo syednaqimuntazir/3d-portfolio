@@ -29,7 +29,7 @@ const Footer = () => {
     {
       name: "Email",
       icon: <FaEnvelope size={20} />,
-      link: "mailto:naqijee10@gmail.com", // Replace with your Email
+      link: "https://mail.google.com/mail/?view=cm&to=vipnaqiofficial@gmail.com",
       color: "hover:text-[#ea4335] hover:border-[#ea4335] hover:shadow-[0_0_15px_rgba(234,67,53,0.5)]",
     },
   ];
@@ -60,8 +60,8 @@ const Footer = () => {
               <a
                 key={social.name}
                 href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={social.link.startsWith("mailto:") ? undefined : "_blank"}
+                rel={social.link.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                 className={`text-secondary p-3 rounded-full border border-secondary/20 bg-[#151030] transition-all duration-300 ${social.color}`}
               >
                 {social.icon}

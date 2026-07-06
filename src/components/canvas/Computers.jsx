@@ -35,8 +35,8 @@ computer.scene.traverse((child) => {
       <pointLight intensity={4} />
       <primitive  
         object={computer.scene}
-        scale={isMobile ? 0.55 : 0.75}
-        position={isMobile ? [0, -3.2, -2.2] : [0, -3.0, -1.5]}
+        scale={isMobile ? 0.6 : 0.75}
+        position={isMobile ? [0, -3.0, -1.8] : [0, -3.0, -1.5]}
         rotation={[-0.01, -0.2, -0.1]}
       />
     </mesh>
@@ -48,7 +48,7 @@ const ComputersCanvas = () => {
 
   useEffect(() => {
     // Add a listener for changes to the screen size
-    const mediaQuery = window.matchMedia("(max-width: 800px)");
+    const mediaQuery = window.matchMedia("(max-width: 1024px)");
 
     // Set the initial value of the `isMobile` state variable
     setIsMobile(mediaQuery.matches);
@@ -70,10 +70,14 @@ const ComputersCanvas = () => {
   return (
     <Canvas
       frameloop="demand"
-      shadows
-      dpr={[1, 1.5]}
+      shadows={!isMobile}
+      dpr={isMobile ? 1 : [1, 1.5]}
       camera={{ position: [20, 3, 5], fov: 25 }}
-      gl={{ preserveDrawingBuffer: false }}
+      gl={{ 
+        preserveDrawingBuffer: false,
+        antialias: !isMobile,
+        powerPreference: "high-performance"
+      }}
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls  
@@ -83,8 +87,6 @@ const ComputersCanvas = () => {
         />
         <Computers isMobile={isMobile} />
       </Suspense>
-      
-       <Preload all /> 
     </Canvas>
   );
 };

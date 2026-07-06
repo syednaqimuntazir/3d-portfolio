@@ -7,7 +7,7 @@ const Hero = () => {
     <section className="relative w-full h-screen mx-auto overflow-hidden">
       {/* Text */}
       <div
-        className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5 z-20 pointer-events-none`}
+        className={`${styles.paddingX} absolute inset-0 xs:top-[120px] top-[80px] max-w-7xl mx-auto flex flex-row items-start gap-5 z-20 pointer-events-none`}
       >
         <div className="flex flex-col justify-center items-center mt-5 pointer-events-auto">
           <div className="w-5 h-5 rounded-full bg-[#915eff]" />

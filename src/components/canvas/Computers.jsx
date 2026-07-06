@@ -35,8 +35,8 @@ computer.scene.traverse((child) => {
       <pointLight intensity={4} />
       <primitive  
         object={computer.scene}
-        scale={isMobile ? 0.65 : 0.75}
-        position={isMobile ? [0, -3, -2.2] : [0, -3.0, -1.5]}
+        scale={isMobile ? 0.55 : 0.75}
+        position={isMobile ? [0, -3.2, -2.2] : [0, -3.0, -1.5]}
         rotation={[-0.01, -0.2, -0.1]}
       />
     </mesh>

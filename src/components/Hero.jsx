@@ -1,8 +1,25 @@
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { ComputersCanvas } from "./canvas";
 
 const Hero = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 1024px)");
+    setIsMobile(mediaQuery.matches);
+
+    const handleMediaQueryChange = (event) => {
+      setIsMobile(event.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleMediaQueryChange);
+    return () => {
+      mediaQuery.removeEventListener("change", handleMediaQueryChange);
+    };
+  }, []);
+
   return (
     <section className="relative w-full h-screen mx-auto overflow-hidden">
       {/* Text */}
@@ -30,9 +47,11 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="absolute inset-0 z-10">
-        <ComputersCanvas />
-      </div>
+      {!isMobile && (
+        <div className="absolute inset-0 z-10">
+          <ComputersCanvas />
+        </div>
+      )}
 
       <div className="absolute xs:bottom-4 bottom-10 w-full flex justify-center items-center z-20 pointer-events-auto">
         <a href="#about">
